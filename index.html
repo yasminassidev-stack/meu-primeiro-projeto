@@ -1,32 +1,468 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistema de Chamados</title>
+    <title>Clarity Tech | Central de Suporte</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f5fc;
+            color: #302844;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #fff;
+            padding: 30px 22px;
+            border-right: 1px solid #eee9f6;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            color: #7852bd;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #302844;
+        }
+
+        .menu-title {
+            color: #aaa0b9;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .menu-item {
+            padding: 13px;
+            margin-bottom: 8px;
+            border-radius: 10px;
+            color: #756b84;
+            font-size: 14px;
+        }
+
+        .menu-item.active {
+            background: #f0eafd;
+            color: #7852bd;
+            font-weight: bold;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 35px;
+        }
+
+        .topbar h1 {
+            font-size: 25px;
+        }
+
+        .topbar p {
+            color: #92899e;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .profile {
+            background: #eee7fb;
+            color: #7852bd;
+            padding: 12px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #7954bd, #a58add);
+            color: white;
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            font-size: 21px;
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            font-size: 14px;
+            opacity: .9;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            border: 1px solid #eee9f6;
+        }
+
+        .card p {
+            color: #91879e;
+            font-size: 13px;
+        }
+
+        .card h3 {
+            font-size: 29px;
+            margin-top: 12px;
+            color: #7852bd;
+        }
+
+        .content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #eee9f6;
+        }
+
+        .panel h2 {
+            font-size: 17px;
+            margin-bottom: 22px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e7e0f0;
+            border-radius: 9px;
+            margin-bottom: 17px;
+            outline: none;
+            font-size: 13px;
+            background: #fdfcff;
+            color: #302844;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #9875d0;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            border-radius: 9px;
+            padding: 13px 18px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .submit {
+            width: 100%;
+            color: white;
+            background: #8059c5;
+        }
+
+        .submit:hover {
+            background: #6843aa;
+        }
+
+        .ticket {
+            padding: 16px 0;
+            border-bottom: 1px solid #f0edf5;
+        }
+
+        .ticket:last-child {
+            border-bottom: none;
+        }
+
+        .ticket strong {
+            font-size: 14px;
+        }
+
+        .ticket p {
+            color: #92899e;
+            font-size: 12px;
+            margin-top: 7px;
+        }
+
+        .status {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #f0eafd;
+            color: #7852bd;
+            font-size: 11px;
+        }
+
+        .status.done {
+            background: #e6f6ed;
+            color: #36845a;
+        }
+
+        .finish {
+            background: #f0eafd;
+            color: #7852bd;
+            margin-top: 10px;
+            margin-left: 7px;
+            padding: 7px 10px;
+        }
+
+        .empty {
+            color: #aaa0b9;
+            font-size: 13px;
+            padding: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #aaa0b9;
+            font-size: 12px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar {
+                display: none;
+            }
+
+            .content {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .main {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
+<div class="layout">
 
-    <h1>Central de Suporte Técnico 💻</h1>
+    <aside class="sidebar">
+        <div class="brand">✦ Clarity<span>Tech</span></div>
 
-    <p>Bem-vindo(a) ao nosso sistema de chamados!</p>
+        <p class="menu-title">MENU PRINCIPAL</p>
+        <div class="menu-item active">▦ Visão geral</div>
+        <div class="menu-item">✉ Central de chamados</div>
+        <div class="menu-item">⚙ Suporte técnico</div>
+    </aside>
 
-    <h2>Abrir novo chamado</h2>
+    <main class="main">
 
-    <form>
-        <label>Nome:</label>
-        <input type="text" placeholder="Digite seu nome">
+        <header class="topbar">
+            <div>
+                <h1>Painel de suporte</h1>
+                <p>Gerencie suas solicitações em um só lugar.</p>
+            </div>
+            <div class="profile">Clarity Tech ✦</div>
+        </header>
 
-        <br><br>
+        <section class="welcome">
+            <h2>Olá! Seja bem-vindo(a) 💜</h2>
+            <p>Estamos aqui para ajudar. Registre sua solicitação e acompanhe o atendimento.</p>
+        </section>
 
-        <label>Problema:</label>
-        <input type="text" placeholder="Descreva o problema">
+        <section class="cards">
+            <div class="card">
+                <p>Total de chamados</p>
+                <h3 id="total">0</h3>
+            </div>
 
-        <br><br>
+            <div class="card">
+                <p>Pendentes</p>
+                <h3 id="pending">0</h3>
+            </div>
 
-        <button type="button">Enviar chamado</button>
-    </form>
+            <div class="card">
+                <p>Concluídos</p>
+                <h3 id="completed">0</h3>
+            </div>
+        </section>
 
+        <section class="content">
+
+            <div class="panel">
+                <h2>＋ Abrir novo chamado</h2>
+
+                <form id="ticketForm">
+                    <label for="name">Nome completo</label>
+                    <input id="name" type="text"
+                        placeholder="Digite seu nome" required>
+
+                    <label for="subject">Assunto</label>
+                    <select id="subject" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option>Problema no computador</option>
+                        <option>Internet e conexão</option>
+                        <option>Instalação de programas</option>
+                        <option>Impressora</option>
+                        <option>Outro problema</option>
+                    </select>
+
+                    <label for="description">Descrição do problema</label>
+                    <textarea id="description"
+                        placeholder="Conte o que aconteceu..."
+                        required></textarea>
+
+                    <button class="submit" type="submit">
+                        Enviar solicitação
+                    </button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h2>Meus chamados</h2>
+                <div id="ticketList">
+                    <p class="empty">Nenhum chamado cadastrado ainda.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 Clarity Tech · Central de Suporte Técnico
+        </footer>
+
+    </main>
+</div>
+
+<script>
+    let tickets = JSON.parse(
+        localStorage.getItem("clarityTickets") || "[]"
+    );
+
+    const form = document.getElementById("ticketForm");
+    const list = document.getElementById("ticketList");
+
+    function saveTickets() {
+        localStorage.setItem(
+            "clarityTickets",
+            JSON.stringify(tickets)
+        );
+    }
+
+    function renderTickets() {
+        list.innerHTML = "";
+
+        document.getElementById("total").textContent =
+            tickets.length;
+
+        document.getElementById("pending").textContent =
+            tickets.filter(ticket => !ticket.done).length;
+
+        document.getElementById("completed").textContent =
+            tickets.filter(ticket => ticket.done).length;
+
+        if (tickets.length === 0) {
+            list.innerHTML =
+                '<p class="empty">Nenhum chamado cadastrado ainda.</p>';
+            return;
+        }
+
+        tickets.forEach(ticket => {
+            const item = document.createElement("div");
+            item.className = "ticket";
+
+            const title = document.createElement("strong");
+            title.textContent = ticket.subject;
+
+            const name = document.createElement("p");
+            name.textContent = "Solicitante: " + ticket.name;
+
+            const description = document.createElement("p");
+            description.textContent = ticket.description;
+
+            const status = document.createElement("span");
+            status.className = ticket.done ? "status done" : "status";
+            status.textContent = ticket.done ? "Concluído" : "Pendente";
+
+            item.append(title, name, description, status);
+
+            if (!ticket.done) {
+                const button = document.createElement("button");
+                button.className = "finish";
+                button.textContent = "Concluir";
+
+                button.addEventListener("click", () => {
+                    ticket.done = true;
+                    saveTickets();
+                    renderTickets();
+                });
+
+                item.appendChild(button);
+            }
+
+            list.appendChild(item);
+        });
+    }
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        const ticket = {
+            name: document.getElementById("name").value.trim(),
+            subject: document.getElementById("subject").value,
+            description: document.getElementById("description").value.trim(),
+            done: false
+        };
+
+        tickets.push(ticket);
+        saveTickets();
+        renderTickets();
+
+        form.reset();
+
+        alert("Chamado cadastrado com sucesso! 💜");
+    });
+
+    renderTickets();
+</script>
 </body>
 </html>
